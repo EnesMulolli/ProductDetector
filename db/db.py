@@ -66,10 +66,19 @@ def get_user_by_email(email):
     SELECT * FROM users WHERE email = ?
     ''', (email,))
 
-    user = cursor.fetchone()
+    row = cursor.fetchone()
     conn.close()
 
-    return user
+    if row is None:
+        return None
+
+    return {
+        "id": row["id"],
+        "name": row["name"],
+        "email": row["email"],
+        "password": row["password"],
+        "role": row["role"]
+    }
 
 
 
