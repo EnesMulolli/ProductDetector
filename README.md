@@ -42,29 +42,50 @@ Admins can manage users and view platform analytics.
 You can log in immediately using:
 
 🔑 Admin Account
+
 Email: admin@example.com
+
 Password: admin
+
 Role: admin
+
+
 👤 Normal User
+
 Email: enes@example.com
+
 Password: enes
+
 Role: user
+
+
 ⚙️ Installation & Setup
+
 1️⃣ Clone the project
+
 git clone <repo-url>
+
 cd ProductDetector
+
 2️⃣ Create virtual environment
+
 python -m venv .venv
+
 
 Activate:
 
 Windows
 
 .venv\Scripts\activate
+
 3️⃣ Install dependencies
+
 pip install -r requirements.txt
+
 4️⃣ Run Backend (FastAPI)
+
 uvicorn main:app --reload
+
 
 Backend runs at:
 
@@ -115,12 +136,18 @@ This is the control panel of the system.
 You can:
 
 ✅ View total users
+
 ✅ View total scans
+
 ✅ See average risk score
+
 ✅ Manage users
+
 ✅ View all scans in a table
 
+
 👥 How User Management Works (Important)
+
 
 Many people get confused here — this explains it clearly.
 
@@ -201,18 +228,30 @@ users
 scans
 
 🧱 Project Structure (Simplified)
+
 ProductDetector/
+
 │
 ├── auth/           → authentication logic
+
 ├── db/             → database connection
+
 ├── routers/        → FastAPI endpoints
+
 ├── models/         → data models
+
 ├── frontend/
+
 │   ├── pages/      → Streamlit pages
+
 │   └── utils/api.py→ API communication
+
 │
 ├── main.py         → FastAPI entry
+
 └── product_detector.db
+
+
 🚀 Learning Goals of This Project
 
 This project demonstrates:
