@@ -1,13 +1,22 @@
-from fastapi import Depends,HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
-from db.db import get_user_by_email
-import hashlib
+from jose import jwt
+from datetime import datetime, timedelta
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+SECRET_KEY = "supersecretkey"
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
-def get_current_user(token: str = Depends(oauth2_scheme)):
-    user = get_user_by_email(token)
-    if not user:
-        raise HTTPException(status_code=404, detail="Invalid authentication credentials")
-    return user
 
+def create_access_token(data: dict):
+    to_encode = data.copy()
+
+    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    to_encode.update({"exp": expire})
+
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+
+    return encoded_jwt
+
+
+def decode_token(token: str):
+    payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    return payload
