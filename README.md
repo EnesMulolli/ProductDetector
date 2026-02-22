@@ -95,7 +95,9 @@ http://127.0.0.1:8000
 Open another terminal:
 
 cd frontend
+
 streamlit run app.py
+
 
 Frontend opens automatically in your browser.
 
